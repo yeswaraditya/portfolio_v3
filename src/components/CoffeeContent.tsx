@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useLanguage } from "../context/LanguageContext";
+import { installContactMotion } from "./contactMotion";
 
 // ─── Social shape definitions ────────────────────────────────────────────────
 interface Shape {
@@ -31,7 +32,7 @@ const shapes: Shape[] = [
     bg: "#FF2D9F", color: "#fff",
     dot: "#C6FF00",
     w: 130, h: 105, rotate: -3,
-    pos: { left: "4%", top: "38%" },
+    pos: { left: "6%", top: "60%" },
   },
   {
     id: "twitter",
@@ -40,7 +41,7 @@ const shapes: Shape[] = [
     href: "https://x.com/YarlagaddaEswar",
     bg: "#FF9F0A", color: "#000",
     w: 162, h: 90, rotate: 2,
-    pos: { left: "36%", top: "36%" },
+    pos: { left: "41%", top: "58%" },
   },
   {
     id: "telegram",
@@ -48,7 +49,7 @@ const shapes: Shape[] = [
     handle: "soon 😁",
     bg: "#34C759", color: "#000",
     w: 145, h: 105, rotate: 1,
-    pos: { right: "5%", top: "41%" },
+    pos: { right: "5%", top: "60%" },
   },
 
   // ── Row 2 ──────────────────────────────────────────────────────────────────
@@ -70,7 +71,7 @@ const shapes: Shape[] = [
     bg: "#1C1C1E", color: "#fff",
     dot: "#FF9F0A",
     w: 130, h: 100, rotate: -2,
-    pos: { left: "6%", top: "60%" },
+    pos: { left: "4%", top: "38%" },
   },
   {
     id: "linkedin",
@@ -79,7 +80,7 @@ const shapes: Shape[] = [
     href: "https://www.linkedin.com/in/yarlagaddaeswaraditya/",
     bg: "#8B5CF6", color: "#fff",
     w: 148, h: 90, rotate: 2,
-    pos: { left: "41%", top: "58%" },
+    pos: { left: "36%", top: "36%" },
   },
   {
     id: "email",
@@ -88,7 +89,7 @@ const shapes: Shape[] = [
     href: "mailto:yeswaraditya3006@gmail.com",
     bg: "#5AC8FA", color: "#000",
     w: 130, h: 100, rotate: -1,
-    pos: { right: "5%", top: "60%" },
+    pos: { right: "5%", top: "41%" },
   },
 
   // ── Row 3 ──────────────────────────────────────────────────────────────────
@@ -131,11 +132,22 @@ const shapes: Shape[] = [
   },
 ];
 
+// Match keyboard and entrance order to the most useful contact channels.
+const contactPriority = ["email", "linkedin", "github"];
+const orderedShapes = [...shapes].sort((a, b) => {
+  const rank = (id: string) => {
+    const index = contactPriority.indexOf(id);
+    return index < 0 ? contactPriority.length : index;
+  };
+  return rank(a.id) - rank(b.id);
+});
+
 // ─── Card component ──────────────────────────────────────────────────────────
 function ShapeCard({ s }: { s: Shape }) {
   const inner = (
     <div
-      className="w-full h-full flex flex-col justify-end p-2.5 transition-transform duration-200 group-hover:scale-105 overflow-hidden"
+      data-contact-motion
+      className="w-full h-full flex flex-col justify-end p-2.5 overflow-hidden"
       style={{
         backgroundColor: s.bg,
         borderRadius: s.circle ? "50%" : "4px",
@@ -191,7 +203,7 @@ function ShapeCard({ s }: { s: Shape }) {
   };
 
   if (!s.href) {
-    return <div className="social-card absolute group" style={cardStyle}>{inner}</div>;
+    return <div className="social-card absolute group" aria-label={s.name + " — coming soon"} style={cardStyle}>{inner}</div>;
   }
 
   return (
@@ -199,7 +211,8 @@ function ShapeCard({ s }: { s: Shape }) {
       href={s.href}
       target={s.href.startsWith("mailto") ? undefined : "_blank"}
       rel="noopener noreferrer"
-      className="social-card absolute group"
+      aria-label={s.name + " — " + s.handle}
+      className="social-card absolute group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
       style={cardStyle}
     >
       {inner}
@@ -213,12 +226,14 @@ export default function CoffeeContent() {
   const { translate } = useLanguage();
 
   useGSAP(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches) return;
     // Title words scatter-in from different directions
     gsap.from(".coffee-word", {
       opacity: 0,
-      y: 30,
-      duration: 0.9,
-      stagger: 0.14,
+      y: 18,
+      duration: 0.75,
+      stagger: 0.09,
       ease: "power3.out",
       delay: 0.15,
     });
@@ -226,26 +241,17 @@ export default function CoffeeContent() {
     // Cards pop in with overshoot
     gsap.from(".social-card", {
       opacity: 0,
-      scale: 0.4,
-      rotation: () => Math.random() * 20 - 10,
-      duration: 0.55,
-      stagger: { each: 0.07, from: "random" },
-      ease: "back.out(1.7)",
-      delay: 0.7,
+      scale: 0.88,
+      y: 14,
+      duration: 0.8,
+      stagger: 0.045,
+      ease: "back.out(1.12)",
+      delay: 0.35,
     });
 
     // Continuous gentle float on each card
-    document.querySelectorAll<HTMLElement>(".social-card").forEach((el, i) => {
-      gsap.to(el, {
-        y: `+=${Math.random() * 12 - 6}`,
-        rotation: `+=${Math.random() * 4 - 2}`,
-        duration: 2.5 + Math.random() * 2,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        delay: i * 0.25,
-      });
-    });
+    const cards = Array.from(containerRef.current?.querySelectorAll<HTMLElement>(".social-card") ?? []);
+    return installContactMotion(cards, true);
   }, { scope: containerRef });
 
   return (
@@ -287,7 +293,7 @@ export default function CoffeeContent() {
       </span>
 
       {/* ── Social shape cards ────────────────────────────────────────────── */}
-      {shapes.map((s) => (
+      {orderedShapes.map((s) => (
         <ShapeCard key={s.id} s={s} />
       ))}
     </div>

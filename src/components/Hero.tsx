@@ -87,10 +87,11 @@ export default function Hero() {
         <CropMark className="-bottom-2 -left-2" />
         <CropMark className="-bottom-2 -right-2" />
         <Image
-          src="/potrait.png"
-          alt="Portrait"
+          src="/eswar-profile.jpg"
+          alt="Eswar Aditya wearing glasses and headphones"
           fill
           className="object-cover object-top"
+          sizes="(max-width: 1070px) 28vw, 300px"
           priority
         />
       </div>

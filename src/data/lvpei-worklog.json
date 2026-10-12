@@ -1,0 +1,322 @@
+{
+  "title": "Aditya LVPEI work log",
+  "readAt": "2026-10-09",
+  "source": "https://docs.google.com/spreadsheets/d/1LToYHydDGaiyPl7NaqolQPgu1UIQ1Gvit27ZcpMD80Q/edit?gid=0",
+  "entries": [
+    {
+      "date": "17 Sep 2026",
+      "day": "Thursday",
+      "month": "September",
+      "activity": "Started internship and explored LVPEI’s previous innovation projects for the CFTI presentation.",
+      "output": "Reviewed the 11-project portfolio: Grabi, ModSL, BaVis / Pediatric Perimeter, OM, Magnetoy / Little, FoFo / Folding Foroptor, SPARC, PupilIN, Focus, Little, and Owl. Initial themes included vision, imaging, neural networks, and research papers.",
+      "evidence": "N/A",
+      "planned": false
+    },
+    {
+      "date": "18 Sep 2026",
+      "day": "Friday",
+      "month": "September",
+      "activity": "Continued CFTI project research and planned the presentation content and evaluation criteria.",
+      "output": "Planned sections: cover slide, total projects, project I liked, why, and metrics. Evaluation topics: RetFound metrics, operating costs, maximum ROI, manufacturing costs, materials, affordability, societal impact, and usability. The specific project choice was not recorded.",
+      "evidence": "N/A",
+      "planned": false
+    },
+    {
+      "date": "19 Sep 2026",
+      "day": "Saturday",
+      "month": "September",
+      "activity": "Presented to Nabeel, ayan about CNNs and how a neural network runs.",
+      "output": "Explained CNN fundamentals and the basic flow of a neural network.",
+      "evidence": "Presentation: https://canva.link/l9db0gn0aws71js\nComputer vision course: https://www.coursera.org/learn/computer-vision-introduction/lecture/wDfE4/linear-combination\nPyTorch course lab: https://www.coursera.org/learn/pytorch-fundamentals/ungradedLab/YoGdv/building-a-simple-neural-network\nAlso used YouTube videos on eye anatomy, computer vision, and deep learning; specific video URLs not provided.",
+      "planned": false
+    },
+    {
+      "date": "21 Sep 2026",
+      "day": "Monday",
+      "month": "September",
+      "activity": "Met with Phani Krishna sir to discuss Phase 1 of the project.",
+      "output": "Discussed using the RetFound model for disease classification from fundus images.",
+      "evidence": "Project Colab notebook: https://colab.research.google.com/drive/1HwYASnnZOZzN4P6W9Q3pN1AhGr8PF9i3\nCheckpoint archive: https://zenodo.org/records/13340936 (Multi_JSIEC)",
+      "planned": false
+    },
+    {
+      "date": "22 Sep 2026",
+      "day": "Tuesday",
+      "month": "September",
+      "activity": "Studied the structure of the eye and key anatomical parts relevant to fundus images.",
+      "output": "Built foundational ophthalmology vocabulary for understanding retinal images.",
+      "evidence": "",
+      "planned": false
+    },
+    {
+      "date": "23 Sep 2026",
+      "day": "Wednesday",
+      "month": "September",
+      "activity": "Reviewed common diseases and findings of the eye relevant to ophthalmology imaging.",
+      "output": "Connected eye anatomy with retinal disease and finding terminology.",
+      "evidence": "",
+      "planned": false
+    },
+    {
+      "date": "24 Sep 2026",
+      "day": "Thursday",
+      "month": "September",
+      "activity": "Met with Phani Krishna sir to review project progress and discuss the open-source fundus-image dataset.",
+      "output": "Discussed identifying normal fundus images from a specific imaging device. Target: 95% hit rate/accuracy for identifying normal fundus images.",
+      "evidence": "Open-source fundusimage1000 dataset (Kaggle): https://www.kaggle.com/api/v1/datasets/download/linchundan/fundusimage1000",
+      "planned": false
+    },
+    {
+      "date": "25 Sep 2026",
+      "day": "Friday",
+      "month": "September",
+      "activity": "Followed the computer-vision course, focusing on how image information and neural networks support visual recognition.",
+      "output": "Connected vision and imaging concepts to the challenge of recognizing patterns in fundus photographs.",
+      "evidence": "",
+      "planned": false
+    },
+    {
+      "date": "26 Sep 2026",
+      "day": "Saturday",
+      "month": "September",
+      "activity": "Used Pandas and NumPy to practice organizing and working with project-style data.",
+      "output": "Explored table operations and numerical arrays as building blocks for handling image and label data.",
+      "evidence": "",
+      "planned": false
+    },
+    {
+      "date": "28 Sep 2026",
+      "day": "Monday",
+      "month": "September",
+      "activity": "Explored Matplotlib and scikit-learn for visual review and evaluation of classification results.",
+      "output": "Learned how plots and standard metrics can make a model’s performance easier to inspect.",
+      "evidence": "",
+      "planned": false
+    },
+    {
+      "date": "29 Sep 2026",
+      "day": "Tuesday",
+      "month": "September",
+      "activity": "Mapped the project stack across data handling, model inference, medical imaging, explainability, and interface components.",
+      "output": "Stack notes: Pandas, NumPy, Matplotlib, scikit-learn, PyTorch and the documented Gradio prototype.",
+      "evidence": "Project notebook: https://colab.research.google.com/drive/1HwYASnnZOZzN4P6W9Q3pN1AhGr8PF9i3",
+      "planned": false
+    },
+    {
+      "date": "30 Sep 2026",
+      "day": "Wednesday",
+      "month": "September",
+      "activity": "Researched RetFound and reviewed the retinal foundation-model approach described in the project documentation.",
+      "output": "Noted the documentation’s DERETFound ViT-Large model and its role as the current research prototype backbone.",
+      "evidence": "Project notebook: https://colab.research.google.com/drive/1HwYASnnZOZzN4P6W9Q3pN1AhGr8PF9i3\nBest-checkpoint reference: Multi_JSIEC/checkpoint-best.pth (archive: https://zenodo.org/records/13340936)",
+      "planned": false
+    },
+    {
+      "date": "1 Oct 2026",
+      "day": "Thursday",
+      "month": "October",
+      "activity": "Studied the fundus-classification inference pipeline from image preprocessing through prediction display.",
+      "output": "Reviewed 224×224 preprocessing, feature extraction, the 39-class head, Softmax output, and top-k results.",
+      "evidence": "Project notebook: https://colab.research.google.com/drive/1HwYASnnZOZzN4P6W9Q3pN1AhGr8PF9i3",
+      "planned": false
+    },
+    {
+      "date": "2 Oct 2026",
+      "day": "Friday",
+      "month": "October",
+      "activity": "Reviewed the JSIEC dataset and the 39 disease/finding classes used by the prototype.",
+      "output": "The documented development set contains 997 usable images across 39 class folders.",
+      "evidence": "Open-source fundusimage1000 dataset (Kaggle): https://www.kaggle.com/api/v1/datasets/download/linchundan/fundusimage1000",
+      "planned": false
+    },
+    {
+      "date": "3 Oct 2026",
+      "day": "Saturday",
+      "month": "October",
+      "activity": "Reviewed evaluation metrics and the label-mapping issue in the current prototype.",
+      "output": "Noted the reported initial accuracy and that the permutation-adjusted result is diagnostic only; a defensible benchmark needs independently verified labels and a held-out test set.",
+      "evidence": "Project notebook: https://colab.research.google.com/drive/1HwYASnnZOZzN4P6W9Q3pN1AhGr8PF9i3\nEvaluation items: Top-1/Top-5 accuracy, class-wise metrics, and confusion matrix.",
+      "planned": false
+    },
+    {
+      "date": "5 Oct 2026",
+      "day": "Monday",
+      "month": "October",
+      "activity": "Reviewed the fundus-classification outputs and noticed the model was identifying some images incorrectly.",
+      "output": "Recorded image misidentification as an issue to address before evaluating normal fundus images from the target device.",
+      "evidence": "Project notebook: https://colab.research.google.com/drive/1HwYASnnZOZzN4P6W9Q3pN1AhGr8PF9i3\nPrediction reference: sample fundus-image checks.",
+      "planned": false
+    },
+    {
+      "date": "6 Oct 2026",
+      "day": "Tuesday",
+      "month": "October",
+      "activity": "Reviewed the model’s behavior against the goal of identifying normal fundus images from a specific device.",
+      "output": "Kept the project’s 95% hit-rate target for normal-image identification as the performance goal.",
+      "evidence": "Project notebook: https://colab.research.google.com/drive/1HwYASnnZOZzN4P6W9Q3pN1AhGr8PF9i3\nEvaluation items: class-wise metrics and confusion matrix.",
+      "planned": false
+    },
+    {
+      "date": "7 Oct 2026",
+      "day": "Wednesday",
+      "month": "October",
+      "activity": "Worked with the model to identify the best checkpoint for fundus-image classification.",
+      "output": "Checkpoint selection focused on improving image-identification performance ahead of the Oct 9 project review.",
+      "evidence": "Best-checkpoint reference: Multi_JSIEC/checkpoint-best.pth\nCheckpoint archive: https://zenodo.org/records/13340936\nProject notebook: https://colab.research.google.com/drive/1HwYASnnZOZzN4P6W9Q3pN1AhGr8PF9i3",
+      "planned": false
+    },
+    {
+      "date": "8 Oct 2026",
+      "day": "Thursday",
+      "month": "October",
+      "activity": "Continued model and checkpoint work using the available compute setup.",
+      "output": "Limited infrastructure meant each training cycle took about 3–4 hours; reviewed model outputs and checkpoint quality as part of the work.",
+      "evidence": "Project notebook: https://colab.research.google.com/drive/1HwYASnnZOZzN4P6W9Q3pN1AhGr8PF9i3\nCheckpoint reference: Multi_JSIEC/checkpoint-best.pth",
+      "planned": false
+    },
+    {
+      "date": "9 Oct 2026",
+      "day": "Friday",
+      "month": "October",
+      "activity": "Met with Phani Krishna sir to set the next project goals.",
+      "output": "Collect fundus images from a specific LVPEI source; test the model on LVPEI normal fundus images; tune model weights to improve the hit rate.",
+      "evidence": "",
+      "planned": false
+    },
+    {
+      "date": "10 Oct 2026",
+      "day": "Saturday",
+      "month": "October",
+      "activity": "Planned: collect and organize fundus images from the specific LVPEI imaging device.",
+      "output": "Expected output: a device-specific image set ready for review and labeling.",
+      "evidence": "",
+      "planned": true
+    },
+    {
+      "date": "12 Oct 2026",
+      "day": "Monday",
+      "month": "October",
+      "activity": "Planned: review image quality, file formats, and available labels in the collected dataset.",
+      "output": "Expected output: a record of usable images, label availability, and any data gaps.",
+      "evidence": "",
+      "planned": true
+    },
+    {
+      "date": "13 Oct 2026",
+      "day": "Tuesday",
+      "month": "October",
+      "activity": "Planned: prepare the device-specific images using the model’s required input preprocessing.",
+      "output": "Expected output: consistent inputs for testing the fundus classification model.",
+      "evidence": "",
+      "planned": true
+    },
+    {
+      "date": "14 Oct 2026",
+      "day": "Wednesday",
+      "month": "October",
+      "activity": "Planned: check the disease-label mapping for the images selected for evaluation.",
+      "output": "Expected output: verified image-to-label records for interpreting model predictions.",
+      "evidence": "",
+      "planned": true
+    },
+    {
+      "date": "15 Oct 2026",
+      "day": "Thursday",
+      "month": "October",
+      "activity": "Planned: test the current best checkpoint on LVPEI normal fundus images from the target device.",
+      "output": "Expected output: a baseline measure of normal-image identification performance.",
+      "evidence": "",
+      "planned": true
+    },
+    {
+      "date": "16 Oct 2026",
+      "day": "Friday",
+      "month": "October",
+      "activity": "Planned: inspect examples where the model’s image identification is incorrect or uncertain.",
+      "output": "Expected output: documented prediction errors to guide model adjustments.",
+      "evidence": "",
+      "planned": true
+    },
+    {
+      "date": "17 Oct 2026",
+      "day": "Saturday",
+      "month": "October",
+      "activity": "Planned: group observed errors by image quality and disease/finding label, where labels are available.",
+      "output": "Expected output: a clearer view of recurring error patterns.",
+      "evidence": "",
+      "planned": true
+    },
+    {
+      "date": "19 Oct 2026",
+      "day": "Monday",
+      "month": "October",
+      "activity": "Planned: use the reviewed errors to decide which model weights or training settings to adjust.",
+      "output": "Expected output: a defined, trackable model-tuning experiment.",
+      "evidence": "",
+      "planned": true
+    },
+    {
+      "date": "20 Oct 2026",
+      "day": "Tuesday",
+      "month": "October",
+      "activity": "Planned: run a controlled model-tuning cycle using the available labeled project data.",
+      "output": "Expected output: a candidate checkpoint for comparison with the current best model.",
+      "evidence": "",
+      "planned": true
+    },
+    {
+      "date": "21 Oct 2026",
+      "day": "Wednesday",
+      "month": "October",
+      "activity": "Planned: compare candidate and current checkpoints on the same device-specific validation images.",
+      "output": "Expected output: checkpoint comparison based on consistent data and evaluation criteria.",
+      "evidence": "",
+      "planned": true
+    },
+    {
+      "date": "22 Oct 2026",
+      "day": "Thursday",
+      "month": "October",
+      "activity": "Planned: measure normal-fundus identification against the project’s 95% hit-rate target.",
+      "output": "Expected output: observed hit rate and a record of whether the target was met.",
+      "evidence": "",
+      "planned": true
+    },
+    {
+      "date": "23 Oct 2026",
+      "day": "Friday",
+      "month": "October",
+      "activity": "Planned: evaluate disease/finding identification across the available labeled fundus images.",
+      "output": "Expected output: class-wise results that show where the model performs well or needs improvement.",
+      "evidence": "",
+      "planned": true
+    },
+    {
+      "date": "24 Oct 2026",
+      "day": "Saturday",
+      "month": "October",
+      "activity": "Planned: review class-wise errors and the confusion matrix, if the evaluation labels support it.",
+      "output": "Expected output: prioritized failure cases for the next round of model refinement.",
+      "evidence": "",
+      "planned": true
+    },
+    {
+      "date": "26 Oct 2026",
+      "day": "Monday",
+      "month": "October",
+      "activity": "Planned: connect device-specific image input, preprocessing, model inference, and prediction display in one workflow.",
+      "output": "Expected output: an end-to-end prototype flow for fundus disease/finding classification.",
+      "evidence": "",
+      "planned": true
+    },
+    {
+      "date": "27 Oct 2026",
+      "day": "Tuesday",
+      "month": "October",
+      "activity": "Planned: summarize dataset coverage, evaluation results, selected checkpoint, and remaining gaps.",
+      "output": "Expected output: a project progress summary and next-step plan for improving device-specific disease identification.",
+      "evidence": "",
+      "planned": true
+    }
+  ]
+}

@@ -72,6 +72,7 @@ export default function Header() {
         <div className={`flex flex-row items-center ${isAbout ? "flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm md:gap-x-12 lg:gap-x-16" : "space-x-5 md:space-x-12 lg:space-x-16"}`}>
            <Link href="/passion-projects" className="hover:text-accent-orange transition-colors inline-block whitespace-nowrap">{translate("passionProjects")}</Link>
            <Link href="/planets" className="hover:text-accent-orange transition-colors inline-block whitespace-nowrap">Career Playground</Link>
+           <Link href="/lvpei" className="hidden sm:inline-block hover:text-accent-orange transition-colors whitespace-nowrap">LVPEI</Link>
            <Link href="/experience" className="hidden xl:inline-block hover:text-accent-orange transition-colors whitespace-nowrap">Experience</Link>
            <Link href="/coffee" className="hover:text-accent-orange transition-colors hidden md:inline-block whitespace-nowrap">{translate("replyTime")}</Link>
         </div>

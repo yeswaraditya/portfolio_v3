@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Mail, Send, Github, Linkedin, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { installContactMotion } from "./contactMotion";
 
 export default function ReplyContent() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -12,12 +13,13 @@ export default function ReplyContent() {
   const { translate } = useLanguage();
 
   useGSAP(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Staggered reveal of elements
     gsap.from(".reply-element", {
-      y: 40,
+      y: 20,
       opacity: 0,
       duration: 0.8,
-      stagger: 0.12,
+      stagger: 0.065,
       ease: "power3.out",
       delay: 0.2,
     });
@@ -31,7 +33,8 @@ export default function ReplyContent() {
       ease: "power2.inOut",
       onUpdate: () => {
         if (clockRef.current) {
-          clockRef.current.textContent = `${Math.round(digits.val)}:00`;
+          const seconds = Math.round(digits.val * 60);
+          clockRef.current.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
         }
       },
       onComplete: () => {
@@ -43,13 +46,15 @@ export default function ReplyContent() {
 
     // Pulse the timer after completion
     gsap.to(".timer-pulse", {
-      scale: 1.02,
-      duration: 1.5,
+      scale: 1.008,
+      duration: 2.8,
       repeat: -1,
       yoyo: true,
       ease: "sine.inOut",
       delay: 4.5,
     });
+    const links = Array.from(containerRef.current?.querySelectorAll<HTMLElement>("a") ?? []);
+    return installContactMotion(links);
   }, { scope: containerRef });
 
   return (
@@ -68,7 +73,8 @@ export default function ReplyContent() {
             <div className="reply-element timer-pulse flex items-baseline gap-4 mt-2">
               <span
                 ref={clockRef}
-                className="text-5xl md:text-7xl lg:text-9xl font-bold tracking-tighter text-accent-orange leading-none"
+                aria-label="Reply within 10 minutes"
+                className="text-5xl md:text-7xl lg:text-9xl font-bold tracking-tighter text-accent-orange leading-none tabular-nums"
               >
                 10:00
               </span>
@@ -104,7 +110,7 @@ export default function ReplyContent() {
               href="mailto:yeswaraditya3006@gmail.com"
               className="reply-element group flex items-center gap-4 py-6 border-b border-gray-300 hover:border-accent-orange transition-colors"
             >
-              <Mail size={20} className="opacity-60 group-hover:opacity-100 transition-opacity" />
+              <Mail data-contact-motion size={20} className="opacity-60 group-hover:opacity-100 transition-opacity" />
               <span className="text-lg md:text-2xl font-medium tracking-tight group-hover:text-accent-orange transition-colors">
                 yeswaraditya3006@gmail.com
               </span>
@@ -117,7 +123,7 @@ export default function ReplyContent() {
               rel="noopener noreferrer"
               className="reply-element group flex items-center gap-4 py-6 border-b border-gray-300 hover:border-accent-orange transition-colors"
             >
-              <Send size={20} className="opacity-60 group-hover:opacity-100 transition-opacity" />
+              <Send data-contact-motion size={20} className="opacity-60 group-hover:opacity-100 transition-opacity" />
               <span className="text-lg md:text-2xl font-medium tracking-tight group-hover:text-accent-orange transition-colors">
                 Telegram @YarlagaddaEswar
               </span>
@@ -146,7 +152,7 @@ export default function ReplyContent() {
                 rel="noopener noreferrer"
                 className="reply-element group flex items-center gap-4 p-4 border border-gray-300 hover:border-black hover:bg-white transition-all"
               >
-                <Github size={22} />
+                <Github data-contact-motion size={22} />
                 <div className="flex flex-col">
                   <span className="font-medium text-sm md:text-base">GitHub</span>
                   <span className="font-mono text-[10px] opacity-50">@yeswaraditya</span>
@@ -160,7 +166,7 @@ export default function ReplyContent() {
                 rel="noopener noreferrer"
                 className="reply-element group flex items-center gap-4 p-4 border border-gray-300 hover:border-black hover:bg-white transition-all"
               >
-                <Linkedin size={22} />
+                <Linkedin data-contact-motion size={22} />
                 <div className="flex flex-col">
                   <span className="font-medium text-sm md:text-base">LinkedIn</span>
                   <span className="font-mono text-[10px] opacity-50">Yarlagadda Eswar Aditya</span>
