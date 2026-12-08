@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/uk",
+      "destination": "https://plain-sneeze-c52.notion.site/UK-be-best-consultancy-4303ce2df4298019810ecbf7124b3111",
+      "permanent": false
+    },
+    {
+      "source": "/UK",
+      "destination": "https://plain-sneeze-c52.notion.site/UK-be-best-consultancy-4303ce2df4298019810ecbf7124b3111",
+      "permanent": false
+    }
+  ]
+}
