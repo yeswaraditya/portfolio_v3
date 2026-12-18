@@ -9,6 +9,18 @@ export const CaseStudiesContent = () => {
   const { translate } = useLanguage();
   const caseStudies = [
     {
+      id: "maccheck",
+      title: "maccheck — Mac Hardware Diagnostics CLI",
+      subtitle: "Zero-Dependency Homebrew Package · 0–100 Buyability Score",
+      category: "CLI & Systems",
+      badge: "Open Source",
+      color: "bg-[#111111]",
+      textColor: "text-white",
+      description:
+        "Built a zero-dependency macOS hardware diagnostics CLI distributed via Homebrew (brew install yeswaraditya/maccheck/maccheck). Evaluates battery lifespan, NVMe wear, SSD speed, thermal throttling (--stress), and security integrity for second-hand Mac buyers.",
+      tags: ["Python", "macOS", "Homebrew", "CLI", "Diagnostics"],
+    },
+    {
       id: "upi-fraud",
       title: "UPI Fraud Detection - ML System",
       category: "Machine Learning & Security",
