@@ -9,6 +9,18 @@ export const CaseStudiesContent = () => {
   const { translate } = useLanguage();
   const caseStudies = [
     {
+      id: "samcam",
+      title: "SamCam — Samsung TV Webcam Rescue for macOS",
+      subtitle: "Native Swift Menu-Bar App · libusb Firmware Loader & LaunchAgent",
+      category: "macOS & Reverse Engineering",
+      badge: "Open Source",
+      color: "bg-[#111111]",
+      textColor: "text-white",
+      description:
+        "Built a lightweight native Swift macOS menu-bar app that brings discontinued Samsung Smart TV webcams (VG-STC2000/3000/4000/5000) back to life on Apple Silicon. Automatically pushes FalconPlus_FW.bin into camera RAM via libusb on plug-in using a LaunchAgent, turning dead USB devices into working 720p UVC webcams with stereo microphones.",
+      tags: ["Swift", "macOS", "libusb", "Homebrew", "Reverse Engineering"],
+    },
+    {
       id: "maccheck",
       title: "maccheck — Mac Hardware Diagnostics CLI",
       subtitle: "Zero-Dependency Homebrew Package · 0–100 Buyability Score",
